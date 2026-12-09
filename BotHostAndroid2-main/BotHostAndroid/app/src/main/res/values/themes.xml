@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тёмное окно сразу при старте: без белой вспышки до первого кадра Compose -->
+    <style name="Theme.BotHost" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bothost_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
