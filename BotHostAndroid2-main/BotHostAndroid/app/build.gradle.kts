@@ -13,8 +13,8 @@ android {
         applicationId = "com.bothost.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 5
-        versionName = "3.0.1"
+        versionCode = 6
+        versionName = "3.0.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
@@ -55,8 +55,9 @@ chaquopy {
     defaultConfig {
         version = "3.11"
         pip {
-            // Только 100% pure-Python пакеты (py3-none-any.whl) — нулевой риск C/Rust компиляции
             install("pyTelegramBotAPI==4.23.0")
+            install("aiogram==3.15.0")
+            install("pydantic-core==2.23.4")
             install("requests==2.32.3")
             install("urllib3==2.2.3")
             install("certifi==2024.8.30")
