@@ -30,9 +30,14 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if [ -f "BotHostAndroid/build.gradle.kts" ]; then
-            cd BotHostAndroid
+          GRADLE_DIR=$(find . -maxdepth 4 -name "settings.gradle.kts" -printf "%h\n" | head -n 1)
+          if [ -z "$GRADLE_DIR" ]; then
+            echo "ОШИБКА: Файлы проекта (settings.gradle.kts) не загружены в репозиторий!"
+            ls -la
+            exit 1
           fi
+          echo "Найден проект в: $GRADLE_DIR"
+          cd "$GRADLE_DIR"
           gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload Debug APK
